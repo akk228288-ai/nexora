@@ -3,7 +3,6 @@ package app.nexora
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -79,9 +79,7 @@ private fun NexoraApp() {
     MaterialTheme(colorScheme = scheme) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
-            topBar = {
-                TopAppBarNexora(onSettings = { showSettings = true })
-            },
+            topBar = { TopAppBarNexora(onSettings = { showSettings = true }) },
             floatingActionButton = {
                 FloatingActionButton(onClick = { input = ""; error = ""; showAdd = true }) {
                     Icon(Icons.Rounded.Add, contentDescription = "Добавить")
@@ -219,7 +217,7 @@ private fun decodeProfiles(raw: String): List<String> {
 @Composable
 private fun TopAppBarNexora(onSettings: () -> Unit) {
     TopAppBar(
-        title = { Text("NEXORA", fontWeight = FontWeight.ExtraBold, letterSpacing = androidx.compose.ui.unit.sp(2)) },
+        title = { Text("NEXORA", fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp) },
         actions = { IconButton(onClick = onSettings) { Icon(Icons.Rounded.Brightness4, contentDescription = "Тема") } },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
     )
